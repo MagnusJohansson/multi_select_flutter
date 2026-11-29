@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../multi_select_flutter.dart';
 
 class MultiSelectChipField<V> extends FormField<List<V>> {
@@ -489,7 +489,7 @@ class __MultiSelectChipFieldViewState<V>
                     widget.icon!.icon,
                     color: widget.colorator != null &&
                             widget.colorator!(item.value) != null
-                        ? widget.colorator!(item.value)!.withOpacity(1)
+                        ? widget.colorator!(item.value)!.withValues(alpha: 1)
                         : widget.icon!.color ??
                             widget.selectedChipColor ??
                             Theme.of(context).primaryColor,
@@ -505,7 +505,7 @@ class __MultiSelectChipFieldViewState<V>
                 ? TextStyle(
                     color: widget.colorator != null &&
                             widget.colorator!(item.value) != null
-                        ? widget.colorator!(item.value)!.withOpacity(1)
+                        ? widget.colorator!(item.value)!.withValues(alpha: 1)
                         : widget.selectedTextStyle != null
                             ? widget.selectedTextStyle!.color
                             : null)
@@ -526,9 +526,9 @@ class __MultiSelectChipFieldViewState<V>
                 ? widget.colorator!(item.value)
                 : widget.selectedChipColor != null
                     ? widget.selectedChipColor
-                    : Theme.of(context).primaryColor.withOpacity(0.33),
-        onSelected: (_) {
-          if (_) {
+                    : Theme.of(context).primaryColor.withValues(alpha: 0.33),
+        onSelected: (selected) {
+          if (selected) {
             _selectedValues.add(item.value);
             if (widget.state != null) {
               widget.state!.didChange(_selectedValues);

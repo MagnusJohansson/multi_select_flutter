@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:multi_select_flutter/multi_select_flutter.dart';
 
 void main() {
@@ -24,13 +24,13 @@ class Animal {
   final String name;
 
   Animal({
-    this.id,
-    this.name,
+    required this.id,
+    required this.name,
   });
 }
 
 class MyHomePage extends StatefulWidget {
-  MyHomePage({Key key, this.title}) : super(key: key);
+  MyHomePage({super.key, required this.title});
   final String title;
   @override
   _MyHomePageState createState() => _MyHomePageState();
@@ -103,7 +103,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 title: Text("Animals"),
                 selectedColor: Colors.blue,
                 decoration: BoxDecoration(
-                  color: Colors.blue.withOpacity(0.1),
+                  color: Colors.blue.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.all(Radius.circular(40)),
                   border: Border.all(
                     color: Colors.blue,
@@ -132,7 +132,7 @@ class _MyHomePageState extends State<MyHomePage> {
               //################################################################################################
               Container(
                 decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor.withOpacity(.4),
+                  color: Theme.of(context).primaryColor.withValues(alpha: .4),
                   border: Border.all(
                     color: Theme.of(context).primaryColor,
                     width: 2,
@@ -148,7 +148,7 @@ class _MyHomePageState extends State<MyHomePage> {
                       title: Text("Animals"),
                       items: _items,
                       onConfirm: (values) {
-                        _selectedAnimals2 = values;
+                        _selectedAnimals2 = values.cast<Animal>();
                       },
                       chipDisplay: MultiSelectChipDisplay(
                         onTap: (value) {
@@ -158,7 +158,7 @@ class _MyHomePageState extends State<MyHomePage> {
                         },
                       ),
                     ),
-                    _selectedAnimals2 == null || _selectedAnimals2.isEmpty
+                    _selectedAnimals2.isEmpty
                         ? Container(
                             padding: EdgeInsets.all(10),
                             alignment: Alignment.centerLeft,
@@ -196,14 +196,14 @@ class _MyHomePageState extends State<MyHomePage> {
                   setState(() {
                     _selectedAnimals3 = values;
                   });
-                  _multiSelectKey.currentState.validate();
+                  _multiSelectKey.currentState?.validate();
                 },
                 chipDisplay: MultiSelectChipDisplay(
                   onTap: (item) {
                     setState(() {
                       _selectedAnimals3.remove(item);
                     });
-                    _multiSelectKey.currentState.validate();
+                    _multiSelectKey.currentState?.validate();
                   },
                 ),
               ),
@@ -215,11 +215,11 @@ class _MyHomePageState extends State<MyHomePage> {
                 items: _items,
                 initialValue: [_animals[4], _animals[7], _animals[9]],
                 title: Text("Animals"),
-                headerColor: Colors.blue.withOpacity(0.5),
+                headerColor: Colors.blue.withValues(alpha: 0.5),
                 decoration: BoxDecoration(
-                  border: Border.all(color: Colors.blue[700], width: 1.8),
+                  border: Border.all(color: Colors.blue.shade700, width: 1.8),
                 ),
-                selectedChipColor: Colors.blue.withOpacity(0.5),
+                selectedChipColor: Colors.blue.withValues(alpha: 0.5),
                 selectedTextStyle: TextStyle(color: Colors.blue[800]),
                 onTap: (values) {
                   //_selectedAnimals4 = values;

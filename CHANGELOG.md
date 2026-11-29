@@ -1,7 +1,16 @@
-
 # Changelog
 
 All notable changes to this project will be documented in this file.
+
+## [5.0.0]
+- Uses `material_ui` (and Flutter >= 3.47, Dart >= 3.13) instead of
+  `package:flutter/material.dart`, which Flutter deprecates. The API is
+  unchanged (its types are the widgets layer's), but the widgets read
+  material_ui's theme and localizations: an app still on
+  `flutter/material` should stay on 4.x.
+- Dart 3: `MultiSelectActions` is a `mixin class`; `withOpacity` is
+  `withValues(alpha:)`.
+- The example is null safe.
 
 ## [4.1.3] - 2022-11-27
 ### Changed
